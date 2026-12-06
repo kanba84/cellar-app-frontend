@@ -35,7 +35,9 @@ jobs:
         run: npm run build
 
       - name: Archive build output
-        run: zip -r build-artifact.zip dist/ # ←ここ変更
+        run: |
+          cp -R build dist
+          zip -r build-artifact.zip dist/
 
       - name: Determine release version
         id: determine_version

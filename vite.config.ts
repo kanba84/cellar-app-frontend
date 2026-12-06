@@ -10,6 +10,9 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    build: {
+      outDir: 'build',
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'),
