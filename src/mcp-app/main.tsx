@@ -36,6 +36,10 @@ type UploadInfo = {
   expires_at: string;
 };
 
+type ListToolResult<T> = {
+  items: T[];
+};
+
 type RegistrationState = {
   name: string;
   producer: string;
@@ -152,8 +156,8 @@ function WineRegistrationApp() {
             setError("国とワインタイプの一覧を取得できませんでした。");
             return;
           }
-          setCountries(getStructuredContent<Country[]>(countryResult));
-          setWineTypes(getStructuredContent<WineType[]>(wineTypeResult));
+          setCountries(getStructuredContent<ListToolResult<Country>>(countryResult).items);
+          setWineTypes(getStructuredContent<ListToolResult<WineType>>(wineTypeResult).items);
         }).catch((loadError: unknown) => {
           if (active) setError(loadError instanceof Error ? loadError.message : "マスターデータを取得できませんでした。");
         });
@@ -266,7 +270,7 @@ function WineRegistrationApp() {
         },
       });
       if (result.isError) throw new Error("既存ワインを検索できませんでした。");
-      setMatches(getStructuredContent<Wine[]>(result));
+      setMatches(getStructuredContent<ListToolResult<Wine>>(result).items);
       setSearchCompleted(true);
     } catch (searchError) {
       setError(searchError instanceof Error ? searchError.message : "既存ワインの検索に失敗しました。");
