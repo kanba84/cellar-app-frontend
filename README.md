@@ -92,8 +92,8 @@ VITE_API_TARGET=http://cellar-app.local
 
 ```bash
 npm run dev      # 開発サーバ起動（Vite）
-npm run build    # TypeScriptビルド + 本番ビルド（dist/）
-npm run preview  # dist/ をローカルプレビュー
+npm run build    # TypeScriptビルド + React / MCP App ビルド（build/）
+npm run preview  # build/ をローカルプレビュー
 ```
 
 > TODO: lint/test を導入する場合は `npm run lint` / `npm test` 等を追加し、このREADMEにも追記してください。
@@ -172,8 +172,9 @@ npm run preview  # dist/ をローカルプレビュー
 npm run build
 ```
 
-- 生成物は `dist/` に出力されます。
-- `dist/` を静的ホスティング（S3/CloudFront、Nginx、Vercel、Netlify 等）で配信します。
+- 生成物は `build/` に出力され、MCP App の資産は `build/mcp-app/` に配置されます。
+- `build/` を静的ホスティング（S3/CloudFront、Nginx、Vercel、Netlify 等）で配信します。
+- マージ後のCIリリースZIPは、既存の配布形式を維持するため `build/` を `dist/` として同梱します。
 - SPA なので、ホスティング側で **任意パスを `index.html` にフォールバック**する設定が必要です。
 
 > TODO: 実際のデプロイ先（例: Docker/Nginx、クラウド、CI/CD）に合わせて具体的な手順と設定ファイルの場所を追記してください。
